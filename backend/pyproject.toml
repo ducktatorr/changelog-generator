@@ -1,0 +1,36 @@
+[project]
+name = "changelog-generator"
+version = "0.0.1"
+description = "CLI pro generování CHANGELOG.md z git commitů (MVP skeleton)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "typer[all]",
+    "jinja2",
+    "pydantic",
+    "gitpython",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "coverage",
+    "ruff",
+    "black",
+    "pre-commit",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E","F","I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-q"
+testpaths = ["tests"]
